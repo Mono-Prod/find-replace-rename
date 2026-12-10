@@ -13,10 +13,11 @@ jobs:
   test:
     name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    env:
-      # 7-day install cooldown for every pip install in this job, including
-      # the isolated build environment (pip 26+; older pip ignores it).
-      PIP_UPLOADED_PRIOR_TO: P7D
+    defaults:
+      run:
+        # bash on Windows too: it stops on the first failing command, while
+        # pwsh only checks the exit code of a step's last command.
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -33,21 +34,35 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install test dependencies
+      # 7-day install cooldown for every later pip install, including the
+      # isolated build environments. An absolute UTC timestamp, because pip
+      # 26.0 accepts only timestamps (durations like P7D need pip 26.1+);
+      # pip older than 26.0 ignores the variable.
+      - name: Set pip install cooldown
+        run: >-
+          python -c "import datetime as d;
+          print((d.datetime.now(d.timezone.utc) - d.timedelta(days=7)).strftime('PIP_UPLOADED_PRIOR_TO=%Y-%m-%dT%H:%M:%SZ'))"
+          >> "$GITHUB_ENV"
+
+      - name: Install test and build tools
         run: |
           python -m pip install --upgrade pip
-          pip install pytest
+          python -m pip install pytest build
 
       - name: Run tests
-        run: |
-          pytest -q
+        run: python -m pytest -q
 
-      # Builds the package through its declared build-system requirements
-      # (pyproject.toml) and installs it, so a build requirement this Python
-      # cannot satisfy fails CI. One command per step: Windows pwsh only
-      # checks the exit code of a step's last command.
-      - name: Build and install the package
-        run: python -m pip install .
+      # Builds the sdist and the wheel through the declared build-system
+      # requirements (pyproject.toml), so a build requirement this Python
+      # cannot satisfy fails CI.
+      - name: Build sdist and wheel
+        run: python -m build
 
-      - name: Run the installed console script
+      # Installing from the sdist rebuilds the wheel from it, which also
+      # checks that the sdist is complete.
+      - name: Install the package from the sdist
+        run: python -m pip install dist/*.tar.gz
+
+      - name: Run the installed console script outside the checkout
+        working-directory: ${{ runner.temp }}
         run: file-renamer --help

@@ -12,7 +12,8 @@ The format is based on Keep a Changelog, and this project adheres (loosely) to S
 
 - Python 3.10 or newer is now required; Python 3.8 and 3.9 are no longer supported.
 - The build now requires setuptools 84.2.1 or newer, which itself needs Python 3.10+.
-- CI tests Python 3.10 and 3.14, and now builds, installs and runs the package.
+- CI tests Python 3.10 and 3.14, and now builds the sdist and wheel, installs from the sdist
+  and runs the `file-renamer` command. CI pip installs wait out a 7-day release cooldown.
 - License metadata uses an SPDX expression (`license = "MIT"`), as setuptools now requires.
 
 ### Fixed
