@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,14 +7,20 @@ name = "file-renamer"
 version = "0.3.0"
 description = "Recursive file renamer with interactive/CLI modes, backups, and JSON logging"
 readme = "README.md"
-license = { file = "LICENSE" }
-requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 authors = [
   { name = "Monostronomy", email = "monostronomy@gmail.com" }
 ]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: OS Independent",
 ]
@@ -22,3 +28,9 @@ keywords = ["rename", "files", "cli", "backup", "logging"]
 
 [project.scripts]
 file-renamer = "file_renamer:main"
+
+# Name the single module explicitly: automatic discovery found no module in
+# this flat layout, so the wheel shipped only the console script, which then
+# failed with "No module named 'file_renamer'".
+[tool.setuptools]
+py-modules = ["file_renamer"]
