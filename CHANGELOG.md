@@ -6,8 +6,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres (loosely) to Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Python 3.10 or newer is now required; Python 3.8 and 3.9 are no longer supported.
+- The build now requires setuptools 84.2.1 or newer, which itself needs Python 3.10+.
+- CI tests Python 3.10 and 3.14, and now builds, installs and runs the package.
+- License metadata uses an SPDX expression (`license = "MIT"`), as setuptools now requires.
+
+### Fixed
+
+- The installed package now contains `file_renamer.py`; before, `pip install .` produced a
+  `file-renamer` command that failed with "No module named 'file_renamer'".
+
 ## [0.3.2] - 2025-08-24
 
+<!-- markdownlint-disable-next-line MD024 -->
 ### Fixed
 
 - README formatting cleanups and minor typo corrections.
@@ -43,6 +58,7 @@ The format is based on Keep a Changelog, and this project adheres (loosely) to S
 - Support capture groups/backreferences in replacement (e.g., `\1`).
 - JSONL logs now include a `regex` flag in entries and summary.
 
+<!-- markdownlint-disable-next-line MD024 -->
 ### Changed
 
 - Documentation updated with regex section and examples.
@@ -66,6 +82,7 @@ The format is based on Keep a Changelog, and this project adheres (loosely) to S
 - `--backup` to create `.bak` copies of originals before rename.
 - No-space collision suffixes for rename and backups: `(1)`, `(2)`, ...
 
+<!-- markdownlint-disable-next-line MD024 -->
 ### Documentation
 
 - Comprehensive README with examples and Windows 11 PATH instructions.

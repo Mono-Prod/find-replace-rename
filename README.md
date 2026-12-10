@@ -19,7 +19,7 @@ A robust Python script to recursively search and rename files (and optionally di
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.10+
 - Standard library only (no external dependencies)
 
 ## Installation
